@@ -1,0 +1,33 @@
+{
+  "interaction_gap_theory_schematic.png": {
+    "caption": "Operational-reference interaction gap. Monolithic prompting is treated as an operational semantic reference rather than literal ground truth. The score-field difference between the reference and PoE defines an omitted interaction residual, whose time-integrated magnitude yields the dynamic burden \\(\\Gamma^{\\mathrm{ref}}\\). If this burden is large enough to move PoE across a semantic basin boundary, the endpoint may exhibit omission, dominance, or hybridization. Bottom rows show representative monolithic and PoE endpoints for the canonical pair of each taxonomy group at shared seed 42.",
+    "axes": {}
+  },
+  "interaction_gap_gamma_t_covis.png": {
+    "caption": "Groupwise dynamics of the operational-reference interaction burden. Curves show the mean squared reference residual \\(\\Gamma_t^{\\mathrm{ref}}=\\mathbb{E}\\|\\epsilon^{\\mathrm{mono}}(x_t^{\\mathrm{mono}})-\\epsilon^{\\mathrm{PoE}}(x_t^{\\mathrm{mono}})\\|^2\\) over denoising time, aggregated across pair-seed records within each taxonomy group and plotted on a shared axes for direct comparison. Higher curves indicate a larger omitted interaction burden relative to the operational reference. Representative monolithic and PoE endpoints are shown below for qualitative grounding.",
+    "axes": {
+      "main_x": "Denoising step t",
+      "main_y": "Reference interaction burden \u0393_t^ref = E ||\u03b5_mono(x_t^mono) \u2212 \u03b5_PoE(x_t^mono)||\u00b2",
+      "aux_x": "Taxonomy group",
+      "aux_y": "Peak step of \u0393_t^ref"
+    }
+  },
+  "interaction_gap_burden_distribution_covis.png": {
+    "caption": "Integrated interaction burden by taxonomy group. The main panel shows the distribution of the integrated reference burden \\(\\Gamma^{\\mathrm{ref}}\\) across pair-seed records on a shared axes, enabling direct comparison of burden magnitude and variability across groups. Companion summaries report peak magnitude and peak timestep of the same temporal object. Representative monolithic and PoE endpoints are shown below.",
+    "axes": {
+      "main_x": "Taxonomy group",
+      "main_y": "Integrated reference burden \u0393^ref",
+      "aux_x": "Taxonomy group",
+      "aux_y": "Peak summary of \u0393_t^ref"
+    }
+  },
+  "interaction_gap_bridge_to_semantics_covis.png": {
+    "caption": "Mechanistic burden predicts semantic degradation. Each point is a pair-seed record. The x-axis is the integrated operational-reference burden \\(\\Gamma^{\\mathrm{ref}}\\); the y-axis is the semantic gap between monolithic prompting and PoE measured by the joint probe score. All groups are plotted on a shared scatter for direct comparison. Representative monolithic and PoE endpoints are shown below for qualitative interpretation.",
+    "axes": {
+      "main_x": "Integrated reference burden \u0393^ref",
+      "main_y": "Semantic gap (joint score_mono \u2212 joint score_PoE)",
+      "aux_x": "Taxonomy group",
+      "aux_y": "Mean semantic gap vs mono"
+    }
+  }
+}

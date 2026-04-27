@@ -1,0 +1,275 @@
+\documentclass{article}
+
+\usepackage[final]{neurips_2024}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\title{Interaction Fields Explain the Gap Between Semantic Prompting and Product-of-Experts Composition in SDXL}
+
+\author{Anonymous Authors}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We study a precise question about compositional text-to-image generation: why does a semantically joint prompt often produce a different image than score-level product-of-experts (PoE) composition, even when both target the same pair of concepts? Our central claim is theory-first and diagnosis-first. Semantic prompting and PoE share the same Bayes composition base term, but raw PoE fails whenever it omits an interaction field that the dependent semantic joint implicitly supplies. We formalize the exact dependent-joint factorization, derive the corresponding score decomposition, and state three paper-safe consequences: raw PoE is the zero-interaction special case, conditional independence given the latent implies zero interaction contribution, and singleton marginals do not identify the joint in general. We then connect this formal picture to a six-group SDXL taxonomy that refines three abstract interaction regimes into empirically distinct failure families. Using a shared-noise 5-seed pilot across all 60 taxonomy pairs, we show that the semantic-vs-PoE gap is structured over denoising time, exceeds the within-anchor noise floor in a group-dependent way, and is captured more faithfully by pair-type-aware joint probes than by marginal concept-presence scores alone. Oracle-vs-PoE diagnostics further support the mechanistic view that the missing interaction term is negligible for some pairs and dominant for others. Reachability via \mbox{$p^\star$} prompting is retained only as appendix evidence about recoverability, not as part of the core claim.
+\end{abstract}
+
+\section{Introduction}
+
+Inference-time composition in diffusion models is often motivated by an appealing intuition: if a model can generate concept $c_1$ and concept $c_2$ separately, then combining the corresponding conditional experts should generate their joint realization. In practice, that intuition is too weak. Joint prompting and score-level PoE composition frequently produce different denoising trajectories and different decoded images, even under shared initial noise. The discrepancy is not well explained by saying that ``PoE sometimes works and sometimes fails.'' The stronger question is what PoE leaves out relative to semantic composition, and why the missing object matters for some pairs much more than others.
+
+This paper argues for a simple answer. Joint prompting and PoE share the same Bayes base term. Their difference is an omitted interaction field in score space. When that field is negligible, PoE and semantic prompting can agree. When it is structured but moderate, PoE produces characteristic role-allocation, spatial, or feature-binding failures. When it is large and hard to recover, PoE collapses toward one concept, produces hybrids, or occupies a basin that is not well matched to the semantic joint.
+
+That framing matters for narrative clarity. It moves the paper away from a method-first story and toward a diagnosis-first story. The contribution is not a new corrector. The contribution is to show that the right comparison between semantic composition and PoE is an interaction-omission problem, then to characterize the empirical signatures of that omission.
+
+\begin{figure*}[t]
+    \centering
+    \IfFileExists{figures/trajectory_3x2_sdxl.png}{
+        \includegraphics[width=0.96\textwidth]{figures/trajectory_3x2_sdxl.png}
+    }{
+        \fbox{\parbox[c][0.30\textheight][c]{0.92\textwidth}{\centering Missing figure asset: \texttt{figures/trajectory\_3x2\_sdxl.png}}}
+    }
+    \caption{Shared-noise qualitative overview of the six canonical taxonomy groups in SDXL. Each panel compares solo $A$, solo $B$, monolithic $A \wedge B$, and PoE from the same initial latent. This figure visualizes denoising path geometry only. It is intentionally not used as a semantic-equivalence metric.}
+    \label{fig:taxonomy_overview}
+\end{figure*}
+
+The empirical story is organized around a six-group taxonomy implemented in \texttt{scripts/taxonomy\_manifest.py}. The taxonomy is not theorem-derived. It is an empirical refinement of three abstract interaction regimes into six observable failure families that matter for analysis. The resulting structure is useful because different groups demand different diagnostics. A small latent gap near the within-anchor noise floor means something different in co-occurrence than in hard coherent collision; similarly, a marginal concept-presence score that looks acceptable can still hide a severe joint failure in dual-object or collision settings.
+
+The main paper therefore uses a pilot-first SDXL evidence stack. We keep the representative path-geometry figure qualitative, use direct divergence-over-time and within-anchor validation as the main temporal diagnostics, treat pair-type-aware joint probes as the primary output-level semantic metric, keep BLIP-VQA as a secondary marginal diagnostic, and use oracle-vs-PoE comparisons as mechanistic support. Reachability via $\mbox{$p^\star$}$ prompting is retained only in the appendix, because recoverability is a different question from explaining the composability gap itself.
+
+\section{Formal Framework}
+
+Let $x_t$ denote the noisy latent at denoising step $t$, and let $c_1,c_2$ be two concepts. The exact dependent joint can be written as
+\begin{equation}
+p_t(x_t \mid c_1, c_2)
+\propto
+\frac{p_t(x_t \mid c_1)\, p_t(x_t \mid c_2)}{p_t(x_t)} \, G_{12,t}(x_t),
+\label{eq:dependent_joint}
+\end{equation}
+where $G_{12,t}$ is a latent- and time-dependent interaction expert. Define the interaction field
+\begin{equation}
+g_{12,t}(x_t) := \nabla_{x_t} \log G_{12,t}(x_t).
+\end{equation}
+Taking gradients of \eqref{eq:dependent_joint} yields the exact score decomposition
+\begin{equation}
+s_t(x_t \mid c_1, c_2)
+=
+s_t(x_t \mid c_1)
++
+s_t(x_t \mid c_2)
+-
+s_t(x_t)
++
+g_{12,t}(x_t).
+\label{eq:score_decomposition}
+\end{equation}
+The corresponding energy form is
+\begin{equation}
+E_t(x_t;c_1,c_2)
+=
+E_t(x_t;c_1)
++
+E_t(x_t;c_2)
+-
+E_t(x_t)
++
+\phi_{12,t}(x_t)
++
+\mathrm{const},
+\end{equation}
+where $\phi_{12,t}(x_t) = -\log G_{12,t}(x_t)$.
+
+\paragraph{Proposition 1.}
+Raw PoE is the $g_{12,t}=0$ special case of \eqref{eq:score_decomposition}. In other words, score addition by itself assumes away the interaction contribution.
+
+\paragraph{Proposition 2.}
+If $c_1 \perp c_2 \mid x_t$, then $G_{12,t}(x_t)$ is constant in $x_t$ and therefore $g_{12,t}(x_t)=0$. Conditional independence is therefore a sufficient condition for zero interaction score contribution.
+
+\paragraph{Proposition 3.}
+Singleton marginals do not identify the joint in general. Distinct dependent joints can share the same $(p_t(x_t \mid c_1), p_t(x_t \mid c_2), p_t(x_t))$ while differing in $G_{12,t}$ and hence in $g_{12,t}$. Exact joint recovery from singleton experts alone is therefore impossible without additional assumptions.
+
+These statements are deliberately limited. They do not claim that semantic prompting exactly recovers the true interaction field in a theorem-strength sense. They only justify the paper's diagnostic lens: semantic prompting differs from raw PoE by whatever interaction structure is implicitly encoded by the dependent joint.
+
+\section{From Three Regimes to Six Groups}
+
+The formal results above suggest three abstract regimes.
+
+\paragraph{Negligible interaction.}
+$g_{12,t}$ is close to zero over most of the relevant denoising path. PoE and semantic prompting should remain close, modulo stochastic variation.
+
+\paragraph{Structured interaction.}
+$g_{12,t}$ is non-zero but interpretable: it allocates roles, separates objects, resolves foreground-background structure, or binds attributes to the correct carrier.
+
+\paragraph{Complex interaction.}
+$g_{12,t}$ is strong, persistent, and difficult to recover from singleton information alone. Hybridization, dominance, and basin mismatch become likely.
+
+Those three regimes are the mathematical abstraction. They are too coarse for empirical analysis. A reviewer should not ask ``why six rather than two or three?'' because the answer is methodological rather than arbitrary: the paper needs the smallest empirical refinement that separates qualitatively different observable failures while preserving the theory-first regime picture.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Abstract regime & Empirical groups & Why the split is useful \\
+\midrule
+Negligible interaction & G1 co-occurrence, G2 factorization & Separates support-driven success from clean feature-space factorization \\
+Structured interaction & G3 object-scene, G4 dual-object, G5 prior entanglement & Separates role allocation, spatial separation, and feature/material conflict \\
+Complex interaction & G6 coherent collision & Isolates hard same-slot cases where concepts compete for one coherent identity \\
+\bottomrule
+\end{tabular}
+\caption{The three-to-six bridge used in the paper. The six groups are not theorem-derived. They are the minimal empirical refinement we use to distinguish failure modes that would otherwise be conflated inside the broad structured-interaction regime.}
+\label{tab:three_to_six}
+\end{table}
+
+This is the reason for six rather than four or five. The formal theory needs only three regimes. The paper, however, studies observable failure characteristics. G3, G4, and G5 all sit inside the same abstract regime of non-negligible but structured interaction, yet they produce different diagnostics: role/scene allocation, dual-object separation, and feature-prior entanglement are not interchangeable. Collapsing them would obscure the very failure structure the paper seeks to characterize.
+
+\section{Experimental Design}
+
+The empirical study uses the canonical SDXL six-group taxonomy in \texttt{scripts/taxonomy\_manifest.py}. There are 60 pairs total, 10 per group, with one representative pair per group for reader-facing qualitative figures. The current evidence tier is a 5-seed shared-noise pilot. For each pair and seed, we generate four core conditions from the same initial latent $x_T$: solo $A$, solo $B$, monolithic joint prompting $A \wedge B$, and PoE. A \mbox{$p^\star$} SD-IPC rerun is available for appendix-only reachability analysis.
+
+The main paper uses four classes of evidence.
+
+\paragraph{Qualitative path geometry.}
+Figure~\ref{fig:taxonomy_overview} shows that the semantic-vs-PoE discrepancy has visible shared-noise trajectory structure. This is qualitative orientation only.
+
+\paragraph{Temporal gap metrics.}
+The primary trajectory metric is the direct semantic-vs-PoE gap
+\begin{equation}
+d_t^{\mathrm{mono}}
+=
+\frac{1}{N}
+\left\|
+z_t^{\mathrm{mono}} - z_t^{\mathrm{poe}}
+\right\|_2^2.
+\end{equation}
+We summarize it by onset above the within-anchor band, early AUC, full AUC, and terminal normalized gap.
+
+\paragraph{Output-level semantics.}
+The primary output-level metric is the pair-type-aware joint probe score. BLIP-VQA remains secondary because it measures marginal concept presence rather than joint correctness.
+
+\paragraph{Mechanistic support.}
+Oracle-vs-PoE diagnostics compare PoE to an oracle joint denoising path on representative cases and, when available, in grouped aggregation. These diagnostics are useful because they speak directly to the missing interaction term rather than only to decoded endpoints.
+
+\begin{figure*}[t]
+    \centering
+    \IfFileExists{figures/plot_direct_gap_curves_groupwise.png}{
+        \includegraphics[width=0.96\textwidth]{figures/plot_direct_gap_curves_groupwise.png}
+    }{
+        \fbox{\parbox[c][0.28\textheight][c]{0.92\textwidth}{\centering Missing figure asset: \texttt{figures/plot\_direct\_gap\_curves\_groupwise.png}}}
+    }
+    \caption{Main temporal diagnostic. For each taxonomy group, the curve shows the pair-first mean semantic-vs-PoE gap $d_t^{\mathrm{mono}}$ with uncertainty band, and the horizontal band shows the within-anchor noise reference. This figure answers when the gap becomes active and how strongly it departs from stochastic variation.}
+    \label{fig:direct_gap_curves}
+\end{figure*}
+
+\section{Output-Level Failure Characterization}
+
+The main semantic question is not whether each concept is vaguely present, but whether the joint output realizes both concepts in the intended way. That is why the paper prioritizes pair-type-aware joint probes over marginal concept-presence scores.
+
+The semantics stack therefore has two levels. First, a representative probe explainer makes the score construction legible on one visually interpretable pair by comparing monolithic prompting and PoE side by side. Second, groupwise summaries aggregate joint correctness and semantic balance across the full taxonomy. This prevents the paper from conflating pair-specific illustrations with taxonomy-level evidence.
+
+\begin{figure}[t]
+    \centering
+    \IfFileExists{figures/joint_probe_explainer_mono_vs_poe.png}{
+        \includegraphics[width=\linewidth]{figures/joint_probe_explainer_mono_vs_poe.png}
+    }{
+        \fbox{\parbox[c][0.34\textheight][c]{0.92\linewidth}{\centering Missing figure asset: \texttt{figures/joint\_probe\_explainer\_mono\_vs\_poe.png}}}
+    }
+    \caption{Representative pair only. A paired joint-probe explainer compares monolithic prompting and PoE on a single visually legible pair and makes the score construction explicit. The key point is that high marginal presence is not sufficient: the joint correctness score also depends on distinctness, anti-hybrid, anti-omission, and structural consistency.}
+    \label{fig:joint_probe_explainer}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \IfFileExists{figures/joint_probe_grouped_bar.png}{
+        \includegraphics[width=\linewidth]{figures/joint_probe_grouped_bar.png}
+    }{
+        \fbox{\parbox[c][0.26\textheight][c]{0.92\linewidth}{\centering Missing figure asset: \texttt{figures/joint\_probe\_grouped\_bar.png}}}
+    }
+    \caption{Primary output-level semantic diagnostic. Pair-type-aware joint probes aggregate concept presence, distinctness, anti-hybrid, anti-omission, and role-correctness checks into a joint correctness score. The main quantity of interest is the monolithic-minus-PoE gap by taxonomy group.}
+    \label{fig:joint_probe}
+\end{figure}
+
+This distinction matters most in the structured and complex regimes. In G4 dual-object composition and G6 coherent collision, a PoE output can score reasonably on marginal presence while still failing as a joint composition through dominance, merger, or hybridization. For that reason the paper treats BLIP-VQA only as a supporting diagnostic. We further derive two lightweight semantics-aware summaries from the marginal scores: joint coverage, defined as the minimum of the two concept-presence probabilities, and dominance, defined as their absolute difference. These appear in a supporting groupwise semantic-balance summary and are not replacements for the joint probe.
+
+\begin{figure}[t]
+    \centering
+    \IfFileExists{figures/plot_joint_balance_grouped_bar.png}{
+        \includegraphics[width=\linewidth]{figures/plot_joint_balance_grouped_bar.png}
+    }{
+        \fbox{\parbox[c][0.24\textheight][c]{0.92\linewidth}{\centering Missing figure asset: \texttt{figures/plot\_joint\_balance\_grouped\_bar.png}}}
+    }
+    \caption{Supporting semantic decomposition. Joint coverage measures whether both concepts remain present at once, while dominance measures whether one concept overwhelms the other. This figure helps separate omission-type failures from dominance-type failures in the structured and complex groups.}
+    \label{fig:joint_balance}
+\end{figure}
+
+\section{Temporal and Mechanistic Characterization}
+
+Figure~\ref{fig:direct_gap_curves} provides the temporal backbone of the empirical argument. The key quantity is not simply the terminal distance between PoE and the semantic joint, but when the gap first rises above the within-anchor noise floor. Early onset suggests structural conflict in role or layout decisions. Late onset suggests a smaller discrepancy concentrated in refinement. Persistent high gap with large terminal normalization is the empirical signature of complex interaction.
+
+\begin{figure}[t]
+    \centering
+    \IfFileExists{figures/plot_11_within_and_noise_floor_groupwise.png}{
+        \includegraphics[width=\linewidth]{figures/plot_11_within_and_noise_floor_groupwise.png}
+    }{
+        \fbox{\parbox[c][0.26\textheight][c]{0.92\linewidth}{\centering Missing figure asset: \texttt{figures/plot\_11\_within\_and\_noise\_floor\_groupwise.png}}}
+    }
+    \caption{Noise-floor validation. The semantic-vs-PoE gap should be interpreted relative to within-anchor stochastic variation. Distances that consistently exceed the within-anchor band indicate structural disagreement rather than mere seed-to-seed variability.}
+    \label{fig:noise_floor}
+\end{figure}
+
+The grouped ECDF and Jeffrey's divergence summaries then quantify how the distribution of terminal distances changes across groups. Their role is not to replace the direct temporal story, but to show that the taxonomy-level separation is stable distributionally and not an artifact of a few representative examples.
+
+Oracle-vs-PoE diagnostics provide the closest bridge from the formal theory to the empirical analysis. If the oracle residual is small, then the interaction omission is empirically negligible for that pair. If it is large, early, and correlated with disagreement proxies, then the omitted interaction field is acting as a real denoising force rather than as a post hoc interpretation of endpoint differences. The current paper treats representative oracle diagnostics as sufficient support for this mechanistic claim. Grouped oracle aggregation is available in the pipeline and can be promoted when run broadly enough across the taxonomy.
+
+\section{What the Six Groups Mean}
+
+The six groups are not merely ordered by difficulty. They correspond to different empirical signatures of the same formal object.
+
+\paragraph{G1: Co-occurrence.}
+The interaction field is often negligible because the manifold already supports the pair. We expect low onset, low AUC, and small monolithic-minus-PoE semantic gaps.
+
+\paragraph{G2: Factorization.}
+The pair is compositionally easy for a different reason: style/content or otherwise separable factors occupy relatively orthogonal subspaces. Again the interaction is small, but for a different mechanism than G1.
+
+\paragraph{G3: Object-scene.}
+The interaction field is structured around role or scene allocation. Failure may appear early even when both concepts remain partially visible.
+
+\paragraph{G4: Dual-object.}
+The main burden is structured spatial separation. Omission, merger, and one-object dominance are common failure modes, so joint probes matter more than marginal cue-presence.
+
+\paragraph{G5: Prior entanglement.}
+The interaction field acts in feature or material channels. The challenge is not only spatial but also semantic binding and prior conflict.
+
+\paragraph{G6: Coherent collision.}
+This is the strongest interaction regime. The canonical G6 pairs are intentionally chosen to create hard same-slot identity conflict rather than merely nearby or compositionally compatible co-occurrence. Concepts compete for a single coherent identity, so dominance, hybridization, nearest-singleton attraction, and basin mismatch are expected.
+
+The paper therefore does not claim that six is mathematically necessary. It claims that six is the smallest empirical partition that keeps the theory-to-evidence mapping legible.
+
+\section{Discussion and Limitations}
+
+Three limits are important.
+
+First, the current empirical tier is a 5-seed pilot in SDXL. The claims are therefore deliberately scoped to pilot-first evidence. The narrative is designed so that every main-text claim can be defended with the existing SDXL pilot assets alone.
+
+Second, the paper does not claim identifiability of the true interaction field from singleton experts. The formal results rule out such a claim in general. The empirical diagnostics instead measure signatures of interaction omission.
+
+Third, reachability and correction are distinct questions. A \mbox{$p^\star$} rerun may provide evidence about recoverability from language, but it does not explain why PoE differs from the semantic joint in the first place. Likewise, a corrector can be useful without changing the diagnosis. For that reason both reachability and broad correction-method comparisons are kept out of the main contribution.
+
+\section{Conclusion}
+
+The central thesis of the paper is compact. Semantic prompting and PoE are not unrelated composition mechanisms. They share the same Bayes base term. Their discrepancy is governed by an omitted interaction field. Once that point is made explicit, the empirical picture becomes clearer: some concept pairs behave as though the interaction is negligible, some require structured role or feature resolution, and some exhibit hard collisions that singleton experts cannot identify away. The six-group SDXL taxonomy is the empirical refinement that makes those cases visible, while direct gap curves, within-anchor validation, joint probes, and oracle diagnostics provide the corresponding evidence stack.
+
+\end{document}

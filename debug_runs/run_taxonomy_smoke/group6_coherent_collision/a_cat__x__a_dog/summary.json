@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-04-21T10:41:45.699881",
+  "group": "group6_coherent_collision",
+  "group_label": "Group 6 - Coherent Collision",
+  "pair_slug": "a_cat__x__a_dog",
+  "pair": [
+    "a cat",
+    "a dog"
+  ],
+  "seed": 42,
+  "model_family": "sdxl",
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "metrics": {
+    "d_T_poe_vs_mono": 0.12730824947357178,
+    "d_t_poe_vs_mono": [
+      0.0,
+      0.00014473723422270268,
+      0.0015807133167982101,
+      0.00653050234541297,
+      0.018445897847414017,
+      0.03230541944503784,
+      0.05002802237868309,
+      0.07069805264472961,
+      0.09360469877719879,
+      0.12685894966125488,
+      0.12730824947357178
+    ]
+  },
+  "outputs": {
+    "trajectory_manifold": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke/group6_coherent_collision/a_cat__x__a_dog/trajectory_manifold.png",
+    "decoded_images": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke/group6_coherent_collision/a_cat__x__a_dog/decoded_images.png",
+    "solo_a_image": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke/group6_coherent_collision/a_cat__x__a_dog/solo_a.png",
+    "solo_b_image": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke/group6_coherent_collision/a_cat__x__a_dog/solo_b.png",
+    "poe_image": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke/group6_coherent_collision/a_cat__x__a_dog/poe.png",
+    "monolithic_image": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke/group6_coherent_collision/a_cat__x__a_dog/monolithic.png"
+  }
+}

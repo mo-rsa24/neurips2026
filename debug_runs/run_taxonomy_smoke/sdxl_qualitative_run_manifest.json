@@ -1,0 +1,50 @@
+{
+  "run_manifest_version": 2,
+  "model_family": "sdxl",
+  "created_at": "2026-04-21T06:33:38.812245",
+  "output_dir": "/home-mscluster/mmolefe/Playground/PhD/neurips2026/debug_runs/run_taxonomy_smoke",
+  "layout": "flat",
+  "source_roster_manifest": null,
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "num_inference_steps": 10,
+  "guidance_scale": 7.5,
+  "projection": "mds",
+  "worker_index": 0,
+  "num_workers": 1,
+  "gpu_id": null,
+  "device": "auto",
+  "height": 1024,
+  "width": 1024,
+  "seeds": [
+    42
+  ],
+  "grid_seed": 42,
+  "requested_pair_count": 1,
+  "worker_pair_count": 1,
+  "worker_record_count": 1,
+  "all_requested_pairs": [
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a cat",
+        "a dog"
+      ],
+      "qualitative_pair_slug": "a_cat__x__a_dog"
+    }
+  ],
+  "selected_pairs": [
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "legacy_group_dirs": [
+        "group6_coherent_collision",
+        "group4_coherent_collision",
+        "group4_collision"
+      ],
+      "pair": [
+        "a cat",
+        "a dog"
+      ],
+      "qualitative_pair_slug": "a_cat__x__a_dog"
+    }
+  ]
+}

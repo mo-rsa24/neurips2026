@@ -1,0 +1,14 @@
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+.env
+data/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.png
+results/
+experiments/

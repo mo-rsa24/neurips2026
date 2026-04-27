@@ -1,0 +1,173 @@
+{
+  "roster_manifest_version": 1,
+  "created_at": "2026-04-15T22:54:17.657533",
+  "candidate_manifest": "scripts/group6_collision_candidates.json",
+  "source_audit_manifest": "experiments/eccv2026/sdxl_final/group6_replacement_audit_manifest.json",
+  "replacement_group_key": "group6_coherent_collision",
+  "replacement_group_label": "Group 6 - Coherent Collision",
+  "target_pair_count": 10,
+  "selected_pairs": [
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a cat",
+        "a dog"
+      ],
+      "qualitative_pair_slug": "a_cat__x__a_dog",
+      "pair_slug": "a_cat_a_dog",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a lion",
+        "a horse"
+      ],
+      "qualitative_pair_slug": "a_lion__x__a_horse",
+      "pair_slug": "a_lion__x__a_horse",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a cow",
+        "a horse"
+      ],
+      "qualitative_pair_slug": "a_cow__x__a_horse",
+      "pair_slug": "a_cow__x__a_horse",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a lion",
+        "a dog"
+      ],
+      "qualitative_pair_slug": "a_lion__x__a_dog",
+      "pair_slug": "a_lion__x__a_dog",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a tiger",
+        "a dog"
+      ],
+      "qualitative_pair_slug": "a_tiger__x__a_dog",
+      "pair_slug": "a_tiger__x__a_dog",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a cat",
+        "a horse"
+      ],
+      "qualitative_pair_slug": "a_cat__x__a_horse",
+      "pair_slug": "a_cat__x__a_horse",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a wolf",
+        "a horse"
+      ],
+      "qualitative_pair_slug": "a_wolf__x__a_horse",
+      "pair_slug": "a_wolf__x__a_horse",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a cat",
+        "a lion"
+      ],
+      "qualitative_pair_slug": "a_cat__x__a_lion",
+      "pair_slug": "a_cat__x__a_lion",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a dog",
+        "a horse"
+      ],
+      "qualitative_pair_slug": "a_dog__x__a_horse",
+      "pair_slug": "a_dog__x__a_horse",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "pair": [
+        "a mug",
+        "a wine glass"
+      ],
+      "qualitative_pair_slug": "a_mug__x__a_wine_glass",
+      "pair_slug": "a_mug__x__a_wine_glass",
+      "source_pair_dir": null,
+      "decision": "keep",
+      "rationale_tags": [
+        "[]"
+      ],
+      "notes": ""
+    }
+  ],
+  "selected_qualitative_pair_slugs": [
+    "a_cat__x__a_dog",
+    "a_lion__x__a_horse",
+    "a_cow__x__a_horse",
+    "a_lion__x__a_dog",
+    "a_tiger__x__a_dog",
+    "a_cat__x__a_horse",
+    "a_wolf__x__a_horse",
+    "a_cat__x__a_lion",
+    "a_dog__x__a_horse",
+    "a_mug__x__a_wine_glass"
+  ]
+}

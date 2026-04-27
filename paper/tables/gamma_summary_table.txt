@@ -1,0 +1,36 @@
+Γ_t^ref interaction-burden summary per taxonomy group
+
+Γ_t^ref = ‖ε^mono(x_t^mono) − ε^PoE(x_t^mono)‖²  (both evaluated at the monolithic trajectory).
+Γ̄ = time-average over 50 denoising steps.  Peak = max of group-mean curve.
+t* = argmax of group-mean curve (NOT mean of per-record argmax steps).
+Shape = qualitative curve pattern: early peak (t*≤15), mid peak (15<t*≤30), late/rising (t*>30).
+n = 50 pair×seed records per group (10 pairs × 5 seeds).
+
+Group                     Regime                         SDXL                 
+                                             Γ̄ (±SEM)      Peak    t*  Shape     
+------------------------------------------------------------------------------
+G1  Co-occurrence         Negligible         213 (±15)       474    49  late / rising
+G2  Factorization         Negligible         261 (±26)       522    49  late / rising
+G3  Object-Scene          Structured         250 (±23)       458    49  late / rising
+G4  Dual-Object           Structured         589 (±45)      1084    13  early peak
+G5  Prior Entanglement    Structured         427 (±30)       593    13  early peak
+G6  Coherent Collision    Complex            842 (±98)      1066    29  mid peak  
+
+Notes
+-----
+· G1/G2 (Negligible regime): low Γ̄, late-rising curves — interaction burden
+  accumulates only near the clean image; PoE failure is minimal or absent.
+· G3 (Structured/Object-Scene): moderate Γ̄; late-rising curve similar to G1/G2
+  but higher amplitude — partial role separation limits PoE error.
+· G4 (Structured/Dual-Object): high Γ̄, early peak (t*≈13) — interaction
+  burden is maximal in the mid-noise regime where object identity is resolved;
+  concept drop failure is established early.
+· G5 (Structured/Prior Entanglement): high Γ̄, early peak (t*≈13) — prior
+  dominance conflict concentrates in the same mid-noise regime as G4.
+· G6 (Complex/Coherent Collision): highest Γ̄, mid peak (t*≈29) — interaction
+  burden is elevated throughout and persists longer than G4/G5, consistent
+  with concept embeddings that are geometrically entangled across the full
+  denoising trajectory rather than resolved at a single critical window.
+
+Future model columns (SD 1.4, SD 1.5, SD 2.1, SD 3.5, FLUX) will be added
+as bundles become available.  The SDXL column is the primary reference.

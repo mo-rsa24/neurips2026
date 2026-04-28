@@ -826,6 +826,127 @@ Promotion rule:
 
 - promote this figure only when grouped outputs cover all six groups with enough pair summaries to be representative; otherwise keep oracle evidence representative-only
 
+## Phase H2: Spatial-Interaction Methods (M2/M3 prototype)
+
+This phase covers the `prototypes/spatial_interaction_sdxl/` work. It implements an M1/M2/M3 decomposition of the omitted interaction field and proposes two partial corrections targeted at the spatial co-occurrence component (G6 cat × dog focus). Everything is appendix-tier in current paper scope.
+
+See [plans/08_spatial_interaction_project_plan.md](plans/08_spatial_interaction_project_plan.md) for the full design.
+
+### H2.1 Diagnostics phase (no synthesizer required)
+
+```bash
+python -m prototypes.spatial_interaction_sdxl.diagnostics.d1_orthogonality \
+  --output-run-name d1
+python -m prototypes.spatial_interaction_sdxl.diagnostics.d3_attention_overlap \
+  --output-run-name d3 --pilot-dir "$PILOT_DIR" --resolutions 16 32
+```
+
+Outputs:
+
+- `metrics/d1_rho.json` + `metrics/d1_rho_summary.json` (F1 source)
+- `metrics/d3_overlap.json` + `metrics/d3_regression.json` (F3 source)
+
+### H2.2 Train the embedding synthesizer (text-only)
+
+```bash
+python -m prototypes.spatial_interaction_sdxl.embeddings.train \
+  --arch residual_mlp --num-steps 100000 --batch-size 64 \
+  --output-name residual_mlp
+```
+
+Outputs `synthesizer/residual_mlp/{best.pt,last.pt,training_log.json}`.
+
+### H2.3 Diagnostics that require the synthesizer
+
+```bash
+python -m prototypes.spatial_interaction_sdxl.diagnostics.d2_score_recovery \
+  --output-run-name d2 --pilot-dir "$PILOT_DIR" \
+  --synthesizer linear:.../linear/best.pt residual_mlp:.../residual_mlp/best.pt gated_attn:.../gated_attn/best.pt
+python -m prototypes.spatial_interaction_sdxl.diagnostics.d4_decomposition \
+  --output-run-name d4 --pilot-dir "$PILOT_DIR" \
+  --synthesizer-path .../residual_mlp/best.pt
+```
+
+Outputs:
+
+- `metrics/d2_recovery_per_step.json` + `metrics/d2_recovery_summary.json` (F2 source)
+- `metrics/d4_split.json` + `metrics/d4_split_summary.json` (F4 source)
+
+**DECISION GATE:** read F1-F4 against the table in
+[plans/08_spatial_interaction_project_plan.md](plans/08_spatial_interaction_project_plan.md#decision-gate)
+before any method run.
+
+### H2.4 Method runs (gated on H2.3 outcome)
+
+```bash
+python -m prototypes.spatial_interaction_sdxl.methods.m2_run_repair \
+  --mode replace  --output-run-name m2_replace
+python -m prototypes.spatial_interaction_sdxl.methods.m2_run_repair \
+  --mode correction --output-run-name m2_correction
+python -m prototypes.spatial_interaction_sdxl.methods.m3_run_adpoe \
+  --output-run-name m3
+python -m prototypes.spatial_interaction_sdxl.methods.m23_combined \
+  --output-run-name m23
+```
+
+### H2.5 Score and aggregate
+
+```bash
+for label in m2_replace m2_correction m3 m23; do
+  python -m prototypes.spatial_interaction_sdxl.eval.score_pilot_outputs \
+    --method-run-dir "$SPATIAL_INTERACTION_OUT/$label" \
+    --method-label   "$label"
+done
+python -m prototypes.spatial_interaction_sdxl.eval.aggregate_results \
+  --output-dir "$SPATIAL_INTERACTION_OUT/aggregated" \
+  --method poe       "$PILOT_DIR/joint_probe_scores.json" \
+  --method monolithic "$PILOT_DIR/joint_probe_scores.json" \
+  --method m2_replace  "$SPATIAL_INTERACTION_OUT/m2_replace/joint_probe_scores.json" \
+  --method m2_correction "$SPATIAL_INTERACTION_OUT/m2_correction/joint_probe_scores.json" \
+  --method m3          "$SPATIAL_INTERACTION_OUT/m3/joint_probe_scores.json" \
+  --method m23         "$SPATIAL_INTERACTION_OUT/m23/joint_probe_scores.json"
+```
+
+### H2.6 Figures F1-F8
+
+```bash
+python -m prototypes.spatial_interaction_sdxl.figures.f1_orthogonality \
+  --rho-json     "$SPATIAL_INTERACTION_OUT/d1/metrics/d1_rho.json" \
+  --summary-json "$SPATIAL_INTERACTION_OUT/d1/metrics/d1_rho_summary.json" \
+  --output       "$PAPER_FIGS/f1_orthogonality.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f2_score_recovery \
+  --summary-json "$SPATIAL_INTERACTION_OUT/d2/metrics/d2_recovery_summary.json" \
+  --output       "$PAPER_FIGS/f2_score_recovery.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f3_attention_overlap \
+  --overlap-json "$SPATIAL_INTERACTION_OUT/d3/metrics/d3_overlap.json" \
+  --joint-probe-json "$PILOT_DIR/joint_probe_scores.json" \
+  --output       "$PAPER_FIGS/f3_attention_overlap.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f4_decomposition \
+  --summary-json "$SPATIAL_INTERACTION_OUT/d4/metrics/d4_split_summary.json" \
+  --output       "$PAPER_FIGS/f4_decomposition.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f5_m2_results \
+  --aggregated-json "$SPATIAL_INTERACTION_OUT/aggregated/aggregated_method_scores.json" \
+  --output       "$PAPER_FIGS/f5_m2_results.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f6_m3_results \
+  --aggregated-json "$SPATIAL_INTERACTION_OUT/aggregated/aggregated_method_scores.json" \
+  --m3-run-manifest "$SPATIAL_INTERACTION_OUT/m3/run_manifest.json" \
+  --output       "$PAPER_FIGS/f6_m3_results.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f7_combined \
+  --aggregated-json "$SPATIAL_INTERACTION_OUT/aggregated/aggregated_method_scores.json" \
+  --m23-run-dir     "$SPATIAL_INTERACTION_OUT/m23" \
+  --joint-probe-json "$SPATIAL_INTERACTION_OUT/m23/joint_probe_scores.json" \
+  --output       "$PAPER_FIGS/f7_combined.png"
+python -m prototypes.spatial_interaction_sdxl.figures.f8_qualitative_grid \
+  --m2-run-dir  "$SPATIAL_INTERACTION_OUT/m2_replace" \
+  --m3-run-dir  "$SPATIAL_INTERACTION_OUT/m3" \
+  --m23-run-dir "$SPATIAL_INTERACTION_OUT/m23" \
+  --output      "$PAPER_FIGS/f8_qualitative_grid.png"
+```
+
+Promotion rule:
+
+- this phase is appendix-tier; promote to main text only after the canonical scope statement in `plans/00_canonical_scope_and_repo_truth.md` is renegotiated.
+
 ## Phase I: Optional Semantic Geometry
 
 This is optional and not on the critical path.

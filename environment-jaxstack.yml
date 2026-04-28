@@ -1,0 +1,111 @@
+name: jaxstack
+channels:
+  - conda-forge
+dependencies:
+  # toolchain
+  - python=3.11
+  - pip
+  - gcc_linux-64=14.3.*
+  - gxx_linux-64=14.3.*
+  - binutils_linux-64=2.45.*
+  - sysroot_linux-64=2.34
+  - kernel-headers_linux-64=5.14.0
+
+  # core build deps for Pillow / matplotlib / opencv-headless / scipy
+  - freetype
+  - libpng
+  - libjpeg-turbo
+  - libtiff
+  - lcms2
+  - openjpeg
+  - libwebp-base
+  - libdeflate
+  - zlib-ng
+  - bzip2
+  - liblzma
+  - zstd
+  - brotli
+
+  # math / blas (kept off CUDA — torch/jax bring their own GPU runtime)
+  - libopenblas
+  - libblas
+  - libcblas
+  - liblapack
+  - libgfortran
+  - libgfortran5
+
+  # text / xml / fonts
+  - libxml2
+  - libxslt
+  - pcre2
+  - icu
+  - harfbuzz
+  - graphite2
+  - fontconfig
+  - fonts-conda-ecosystem
+
+  # GUI stack (Qt/Cairo + X libs) — needed by matplotlib backends, pyside6, opencv-headless still benefits
+  - cairo
+  - pixman
+  - dbus
+  - libglib
+  - libegl
+  - libgl
+  - libglvnd
+  - libglx
+  - libopengl
+  - wayland
+  - xkeyboard-config
+  - libxkbcommon
+  - libdrm
+  - libpciaccess
+  - alsa-lib
+  - libcups
+  - libpq
+  - openldap
+  - cyrus-sasl
+  - krb5
+  - keyutils
+  - libntlm
+  - libuuid
+  - libnsl
+  - libxcrypt
+  - xorg-libx11
+  - xorg-libxau
+  - xorg-libxcomposite
+  - xorg-libxcursor
+  - xorg-libxdamage
+  - xorg-libxdmcp
+  - xorg-libxext
+  - xorg-libxfixes
+  - xorg-libxi
+  - xorg-libxrandr
+  - xorg-libxrender
+  - xorg-libxtst
+  - xorg-libxxf86vm
+  - xorg-libice
+  - xorg-libsm
+  - libxcb
+  - xcb-util
+  - xcb-util-cursor
+  - xcb-util-image
+  - xcb-util-keysyms
+  - xcb-util-renderutil
+  - xcb-util-wm
+
+  # IPC / networking primitives used by jupyter & wandb
+  - libsodium
+  - zeromq
+  - openssl
+  - ca-certificates
+  - libffi
+  - libsqlite
+  - readline
+  - ncurses
+  - tk
+
+  # NOTE: deliberately removed from upstream environment.yml:
+  #   - all cuda-* / cuda-cudart* / cuda-nvcc* / cuda-nvvm* / libnvptxcompiler*
+  #     (use system driver + pip CUDA-runtime wheels; avoids 12.9 -> 12.8/13.x mismatch on this node)
+  #   - pyside6 (installed via pip from requirements-jaxstack.txt as PySide6==6.9.3)
+  #   - leaf python pkgs (matplotlib, scipy, jupyter_*, etc.) — pip handles them so versions match the wheels

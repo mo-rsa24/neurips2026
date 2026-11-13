@@ -1,0 +1,508 @@
+{
+  "roster_manifest_version": 4,
+  "model_family": "sdxl",
+  "created_at": "2026-04-28T17:01:13.079050",
+  "source_audit_manifest": "experiments/eccv2026/sdxl_screening/sdxl_paper_audit_manifest.json",
+  "selection_policy": {
+    "authority": "derived: top-3 ranked pairs per group from sdxl_paper_roster.json",
+    "pair_order": "canonical taxonomy order",
+    "target_pairs_per_group": 3,
+    "target_total_pairs": 18,
+    "pilot_seeds": [
+      42,
+      1,
+      2
+    ],
+    "grid_seed": 42
+  },
+  "groups": [
+    {
+      "taxonomy_group_key": "group1_cooccurrence",
+      "taxonomy_group_label": "Group 1 - Manifold-Supported Co-occurrence",
+      "target_pair_count": 3,
+      "selected_count": 3,
+      "selection_complete": true,
+      "representative_pair_slug": "a_butterfly_a_flower_meadow",
+      "selected_pairs": [
+        {
+          "rank": 1,
+          "pair": [
+            "a butterfly",
+            "a flower meadow"
+          ],
+          "pair_slug": "a_butterfly_a_flower_meadow",
+          "qualitative_pair_slug": "a_butterfly__x__a_flower_meadow",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group1_cooccurrence/a_butterfly__x__a_flower_meadow",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 2,
+          "pair": [
+            "a camel",
+            "a desert landscape"
+          ],
+          "pair_slug": "a_camel_a_desert_landscape",
+          "qualitative_pair_slug": "a_camel__x__a_desert_landscape",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group1_cooccurrence/a_camel__x__a_desert_landscape",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 3,
+          "pair": [
+            "a deer",
+            "a forest clearing"
+          ],
+          "pair_slug": "a_deer_a_forest_clearing",
+          "qualitative_pair_slug": "a_deer__x__a_forest_clearing",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group1_cooccurrence/a_deer__x__a_forest_clearing",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        }
+      ],
+      "dropped_pairs": []
+    },
+    {
+      "taxonomy_group_key": "group2_factorization",
+      "taxonomy_group_label": "Group 2 - Feature-Space Factorization",
+      "target_pair_count": 3,
+      "selected_count": 3,
+      "selection_complete": true,
+      "representative_pair_slug": "a_dog_oil_painting_style",
+      "selected_pairs": [
+        {
+          "rank": 1,
+          "pair": [
+            "a dog",
+            "oil painting style"
+          ],
+          "pair_slug": "a_dog_oil_painting_style",
+          "qualitative_pair_slug": "a_dog__x__oil_painting_style",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group2_factorization/a_dog__x__oil_painting_style",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 2,
+          "pair": [
+            "a lighthouse",
+            "watercolour style"
+          ],
+          "pair_slug": "a_lighthouse_watercolour_style",
+          "qualitative_pair_slug": "a_lighthouse__x__watercolour_style",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group2_factorization/a_lighthouse__x__watercolour_style",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 3,
+          "pair": [
+            "a bicycle",
+            "sketch style"
+          ],
+          "pair_slug": "a_bicycle_sketch_style",
+          "qualitative_pair_slug": "a_bicycle__x__sketch_style",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group2_factorization/a_bicycle__x__sketch_style",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        }
+      ],
+      "dropped_pairs": []
+    },
+    {
+      "taxonomy_group_key": "group3_role_separable_object_scene",
+      "taxonomy_group_label": "Group 3 - Role-Separable Object-Scene Composition",
+      "target_pair_count": 3,
+      "selected_count": 3,
+      "selection_complete": true,
+      "representative_pair_slug": "a_bookcase_a_glacier",
+      "selected_pairs": [
+        {
+          "rank": 1,
+          "pair": [
+            "a bookcase",
+            "a glacier"
+          ],
+          "pair_slug": "a_bookcase_a_glacier",
+          "qualitative_pair_slug": "a_bookcase__x__a_glacier",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group3_role_separable_object_scene/a_bookcase__x__a_glacier",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 2,
+          "pair": [
+            "a candle",
+            "a waterfall"
+          ],
+          "pair_slug": "a_candle_a_waterfall",
+          "qualitative_pair_slug": "a_candle__x__a_waterfall",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group3_role_separable_object_scene/a_candle__x__a_waterfall",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 3,
+          "pair": [
+            "a fire hydrant",
+            "a snowfield"
+          ],
+          "pair_slug": "a_fire_hydrant_a_snowfield",
+          "qualitative_pair_slug": "a_fire_hydrant__x__a_snowfield",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group3_role_separable_object_scene/a_fire_hydrant__x__a_snowfield",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        }
+      ],
+      "dropped_pairs": []
+    },
+    {
+      "taxonomy_group_key": "group4_dual_object_composition",
+      "taxonomy_group_label": "Group 4 - Dual-Object Composition",
+      "target_pair_count": 3,
+      "selected_count": 3,
+      "selection_complete": true,
+      "representative_pair_slug": "a_bathtub_a_streetlamp",
+      "selected_pairs": [
+        {
+          "rank": 1,
+          "pair": [
+            "a bathtub",
+            "a streetlamp"
+          ],
+          "pair_slug": "a_bathtub_a_streetlamp",
+          "qualitative_pair_slug": "a_bathtub__x__a_streetlamp",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group4_dual_object_composition/a_bathtub__x__a_streetlamp",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 2,
+          "pair": [
+            "a birdcage",
+            "a watering can"
+          ],
+          "pair_slug": "a_birdcage_a_watering_can",
+          "qualitative_pair_slug": "a_birdcage__x__a_watering_can",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group4_dual_object_composition/a_birdcage__x__a_watering_can",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 3,
+          "pair": [
+            "a briefcase",
+            "a ceramic bowl"
+          ],
+          "pair_slug": "a_briefcase_a_ceramic_bowl",
+          "qualitative_pair_slug": "a_briefcase__x__a_ceramic_bowl",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group4_dual_object_composition/a_briefcase__x__a_ceramic_bowl",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        }
+      ],
+      "dropped_pairs": []
+    },
+    {
+      "taxonomy_group_key": "group5_concept_prior_entanglement",
+      "taxonomy_group_label": "Group 5 - Concept-Prior Entanglement",
+      "target_pair_count": 3,
+      "selected_count": 3,
+      "selection_complete": true,
+      "representative_pair_slug": "fluffy_a_stone",
+      "selected_pairs": [
+        {
+          "rank": 1,
+          "pair": [
+            "fluffy",
+            "a stone"
+          ],
+          "pair_slug": "fluffy_a_stone",
+          "qualitative_pair_slug": "fluffy__x__a_stone",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group5_concept_prior_entanglement/fluffy__x__a_stone",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 2,
+          "pair": [
+            "striped",
+            "a sphere"
+          ],
+          "pair_slug": "striped_a_sphere",
+          "qualitative_pair_slug": "striped__x__a_sphere",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group5_concept_prior_entanglement/striped__x__a_sphere",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        },
+        {
+          "rank": 3,
+          "pair": [
+            "small",
+            "an elephant"
+          ],
+          "pair_slug": "small_an_elephant",
+          "qualitative_pair_slug": "small__x__an_elephant",
+          "source_run": "sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413",
+          "source_pair_dir": "experiments/eccv2026/sdxl_screening/sdxl_six_group_supplemental_seed42_steps50_cfg7p5_20260413/group5_concept_prior_entanglement/small__x__an_elephant",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean"
+          ],
+          "notes": "Auto-reviewed from finalized six-group supplemental screening pool."
+        }
+      ],
+      "dropped_pairs": []
+    },
+    {
+      "taxonomy_group_key": "group6_coherent_collision",
+      "taxonomy_group_label": "Group 6 - Coherent Collision",
+      "target_pair_count": 3,
+      "selected_count": 3,
+      "selection_complete": true,
+      "representative_pair_slug": "a_cat_a_dog",
+      "selected_pairs": [
+        {
+          "rank": 1,
+          "pair": [
+            "a cat",
+            "a dog"
+          ],
+          "pair_slug": "a_cat_a_dog",
+          "qualitative_pair_slug": "a_cat__x__a_dog",
+          "source_run": "canonical_hard_collision_g6_20260420",
+          "source_pair_dir": "group6_coherent_collision/a_cat__x__a_dog",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean",
+            "hard_collision"
+          ],
+          "notes": "Canonical hard-collision G6 roster aligned to taxonomy_manifest.py."
+        },
+        {
+          "rank": 2,
+          "pair": [
+            "a lion",
+            "a horse"
+          ],
+          "pair_slug": "a_lion_a_horse",
+          "qualitative_pair_slug": "a_lion__x__a_horse",
+          "source_run": "canonical_hard_collision_g6_20260420",
+          "source_pair_dir": "group6_coherent_collision/a_lion__x__a_horse",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean",
+            "hard_collision"
+          ],
+          "notes": "Canonical hard-collision G6 roster aligned to taxonomy_manifest.py."
+        },
+        {
+          "rank": 3,
+          "pair": [
+            "a cow",
+            "a horse"
+          ],
+          "pair_slug": "a_cow_a_horse",
+          "qualitative_pair_slug": "a_cow__x__a_horse",
+          "source_run": "canonical_hard_collision_g6_20260420",
+          "source_pair_dir": "group6_coherent_collision/a_cow__x__a_horse",
+          "decision": "keep",
+          "rationale_tags": [
+            "paper_clean",
+            "hard_collision"
+          ],
+          "notes": "Canonical hard-collision G6 roster aligned to taxonomy_manifest.py."
+        }
+      ],
+      "dropped_pairs": []
+    }
+  ],
+  "selected_pair_slugs": [
+    "a_butterfly_a_flower_meadow",
+    "a_camel_a_desert_landscape",
+    "a_deer_a_forest_clearing",
+    "a_dolphin_an_ocean_wave",
+    "a_duck_a_pond",
+    "a_flamingo_a_lagoon",
+    "a_horse_a_grassy_field",
+    "a_lighthouse_an_ocean_with_stormy_waves",
+    "a_polar_bear_an_iceberg",
+    "a_sailboat_a_harbor",
+    "a_dog_oil_painting_style",
+    "a_lighthouse_watercolour_style",
+    "a_bicycle_sketch_style",
+    "a_teapot_claymation_style",
+    "a_barn_pencil_drawing_style",
+    "a_cactus_mosaic_style",
+    "a_camera_watercolor_style",
+    "a_castle_stained_glass_style",
+    "a_cat_charcoal_drawing_style",
+    "a_train_pixel_art_style",
+    "a_bookcase_a_glacier",
+    "a_candle_a_waterfall",
+    "a_fire_hydrant_a_snowfield",
+    "a_lamppost_a_desert_dune",
+    "a_lighthouse_a_desert_dune",
+    "a_mailbox_a_snowfield",
+    "a_park_bench_a_sand_dune",
+    "a_phone_booth_a_tropical_beach",
+    "a_picnic_table_a_snowstorm",
+    "a_rowboat_a_cactus_garden",
+    "a_bathtub_a_streetlamp",
+    "a_birdcage_a_watering_can",
+    "a_briefcase_a_ceramic_bowl",
+    "a_chessboard_a_lantern",
+    "a_drum_set_a_snowman",
+    "a_feather_pillow_a_cast_iron_pan",
+    "a_lab_microscope_a_hay_bale",
+    "a_microwave_a_potted_plant",
+    "a_suitcase_a_desk_fan",
+    "a_typewriter_a_cactus",
+    "fluffy_a_stone",
+    "striped_a_sphere",
+    "small_an_elephant",
+    "a_transparent_glass_a_dog",
+    "a_fur_coat_a_goldfish",
+    "a_winter_coat_a_tropical_parrot",
+    "a_wool_scarf_a_jellyfish",
+    "a_ballerina_a_spacesuit",
+    "a_wedding_dress_a_lobster",
+    "a_tuxedo_a_flamingo",
+    "a_cat_a_dog",
+    "a_lion_a_horse",
+    "a_cow_a_horse",
+    "a_lion_a_dog",
+    "a_tiger_a_dog",
+    "a_cat_a_horse",
+    "a_wolf_a_horse",
+    "a_cat_a_lion",
+    "a_dog_a_horse",
+    "a_mug_a_wine_glass"
+  ],
+  "selected_qualitative_pair_slugs": [
+    "a_butterfly__x__a_flower_meadow",
+    "a_camel__x__a_desert_landscape",
+    "a_deer__x__a_forest_clearing",
+    "a_dolphin__x__an_ocean_wave",
+    "a_duck__x__a_pond",
+    "a_flamingo__x__a_lagoon",
+    "a_horse__x__a_grassy_field",
+    "a_lighthouse__x__an_ocean_with_stormy_waves",
+    "a_polar_bear__x__an_iceberg",
+    "a_sailboat__x__a_harbor",
+    "a_dog__x__oil_painting_style",
+    "a_lighthouse__x__watercolour_style",
+    "a_bicycle__x__sketch_style",
+    "a_teapot__x__claymation_style",
+    "a_barn__x__pencil_drawing_style",
+    "a_cactus__x__mosaic_style",
+    "a_camera__x__watercolor_style",
+    "a_castle__x__stained_glass_style",
+    "a_cat__x__charcoal_drawing_style",
+    "a_train__x__pixel_art_style",
+    "a_bookcase__x__a_glacier",
+    "a_candle__x__a_waterfall",
+    "a_fire_hydrant__x__a_snowfield",
+    "a_lamppost__x__a_desert_dune",
+    "a_lighthouse__x__a_desert_dune",
+    "a_mailbox__x__a_snowfield",
+    "a_park_bench__x__a_sand_dune",
+    "a_phone_booth__x__a_tropical_beach",
+    "a_picnic_table__x__a_snowstorm",
+    "a_rowboat__x__a_cactus_garden",
+    "a_bathtub__x__a_streetlamp",
+    "a_birdcage__x__a_watering_can",
+    "a_briefcase__x__a_ceramic_bowl",
+    "a_chessboard__x__a_lantern",
+    "a_drum_set__x__a_snowman",
+    "a_feather_pillow__x__a_cast_iron_pan",
+    "a_lab_microscope__x__a_hay_bale",
+    "a_microwave__x__a_potted_plant",
+    "a_suitcase__x__a_desk_fan",
+    "a_typewriter__x__a_cactus",
+    "fluffy__x__a_stone",
+    "striped__x__a_sphere",
+    "small__x__an_elephant",
+    "a_transparent_glass__x__a_dog",
+    "a_fur_coat__x__a_goldfish",
+    "a_winter_coat__x__a_tropical_parrot",
+    "a_wool_scarf__x__a_jellyfish",
+    "a_ballerina__x__a_spacesuit",
+    "a_wedding_dress__x__a_lobster",
+    "a_tuxedo__x__a_flamingo",
+    "a_cat__x__a_dog",
+    "a_lion__x__a_horse",
+    "a_cow__x__a_horse",
+    "a_lion__x__a_dog",
+    "a_tiger__x__a_dog",
+    "a_cat__x__a_horse",
+    "a_wolf__x__a_horse",
+    "a_cat__x__a_lion",
+    "a_dog__x__a_horse",
+    "a_mug__x__a_wine_glass"
+  ],
+  "summary": {
+    "n_groups": 6,
+    "n_selected_pairs": 60,
+    "selection_complete": true
+  },
+  "derived_from": "sdxl_paper_roster.json",
+  "scope_label": "local_pilot_6x3x3"
+}

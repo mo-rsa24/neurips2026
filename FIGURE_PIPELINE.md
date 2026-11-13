@@ -5,7 +5,7 @@
 ## Paper Scope
 
 - Main-paper backbone: SDXL only.
-- Current evidence tier: 5-seed pilot.
+- Current evidence tier: **6 groups × 3 pairs × 3 seeds = 54 pair-seed records (local pilot)**. The previous 5-seed × 10-pair × 6-group cluster pilot is preserved at git tag `cluster-pilot-5seeds-baseline` and remains the target final-run scope.
 - Canonical taxonomy source: `scripts/taxonomy_manifest.py`.
 - Main thesis: semantic prompting and PoE share the same Bayes base term; semantic prompting differs by implicitly supplying the interaction field that raw PoE omits.
 - Main-text order: theory first, diagnosis first, pilot first.
@@ -16,7 +16,7 @@
 
 Use this to decide where to jump in.
 
-### If you already have `/datasets/mmolefe/neurips2026/pilot_5seeds`
+### If you already have `$NEURIPS_ROOT/experiments/pilot_6x3x3` (local) or `/datasets/mmolefe/neurips2026/pilot_5seeds` (cluster)
 
 Start at `Phase B`.
 
@@ -24,7 +24,7 @@ This is the most likely path for your current state.
 
 ### If you do not yet have pilot generation outputs
 
-Start at `Phase A`.
+Start at `Phase A`. Local runs use `scripts/run_pilot_local.sh` and the trimmed manifest `manifests/sdxl_paper_roster_pilot_6x3x3.json`. Cluster runs use the SLURM scripts and the full roster at git tag `cluster-pilot-5seeds-baseline`.
 
 ### If you already have pilot outputs and only want the paper figures
 
@@ -57,18 +57,28 @@ Use the manifest representatives exactly:
 
 ## Environment
 
+Local (6×3×3, current default):
+
 ```bash
-export NEURIPS_ROOT="/home-mscluster/mmolefe/Playground/PhD/neurips2026"
-export PILOT_DIR="/datasets/mmolefe/neurips2026/pilot_5seeds"
+export NEURIPS_ROOT="/home/molef/PhD/neurips2026"
+export PILOT_DIR="$NEURIPS_ROOT/experiments/pilot_6x3x3"
 export SDXL_BUNDLE="$NEURIPS_ROOT/results/sdxl_pilot_bundle"
 export FIGURES_DIR="$NEURIPS_ROOT/paper/figures"
 export REPORT_DIR="$NEURIPS_ROOT/results/report_bundle_sdxl"
 export ORACLE_ROOT="$NEURIPS_ROOT/experiments/prototypes/oracle_gap_sdxl"
-export ROSTER_MANIFEST="$NEURIPS_ROOT/manifests/sdxl_paper_roster.json"
+export ROSTER_MANIFEST="$NEURIPS_ROOT/manifests/sdxl_paper_roster_pilot_6x3x3.json"
 export CONDA_ENV="jaxstack"
 
 mkdir -p "$SDXL_BUNDLE" "$FIGURES_DIR" "$REPORT_DIR"
 cd "$NEURIPS_ROOT"
+```
+
+Cluster (5-seed × 10-pair, preserved at git tag `cluster-pilot-5seeds-baseline`):
+
+```bash
+export NEURIPS_ROOT="/home-mscluster/mmolefe/Playground/PhD/neurips2026"
+export PILOT_DIR="/datasets/mmolefe/neurips2026/pilot_5seeds"
+export ROSTER_MANIFEST="$NEURIPS_ROOT/manifests/sdxl_paper_roster.json"
 ```
 
 ## What Each Script Does
@@ -195,6 +205,35 @@ $PILOT_DIR/
 ## Phase A: Create the Pilot Data
 
 Use this phase only if the pilot root is missing or incomplete.
+
+### A0. Generate the local 6x3x3 pilot (current default)
+
+Single launcher covers all six groups against the trimmed manifest:
+
+```bash
+export PILOT_DIR="$NEURIPS_ROOT/experiments/pilot_6x3x3"
+export ROSTER_MANIFEST="$NEURIPS_ROOT/manifests/sdxl_paper_roster_pilot_6x3x3.json"
+export CONDA_ENV="jaxstack"
+
+bash scripts/run_pilot_local.sh
+```
+
+Two-GPU local variant:
+
+```bash
+NUM_WORKERS=2 GPU_IDS="0 1" bash scripts/run_pilot_local.sh
+```
+
+What it does:
+
+- reads the 18 pairs (6 groups x 3) from `manifests/sdxl_paper_roster_pilot_6x3x3.json`
+- runs seeds `42 1 2` (override with `SEEDS="..."`)
+- writes directly into `$PILOT_DIR` with the same per-pair layout as the cluster pilot
+- logs to `$PILOT_DIR/logs/local_worker_*.log`
+
+Narrative role:
+
+- this is the local-machine pilot corpus used by every later figure under the 6x3x3 scope; the broader 5-seed x 10-pair scope remains available at git tag `cluster-pilot-5seeds-baseline` for cluster runs.
 
 ### A1. Generate G1-G5 with the cluster wrappers
 
@@ -368,7 +407,7 @@ Use this logic:
 
 ### B5. Recommended next step for your current situation
 
-If you already have results in `/datasets/mmolefe/neurips2026/pilot_5seeds`, the next thing to do is:
+If you already have results in `$NEURIPS_ROOT/experiments/pilot_6x3x3` (local) or `/datasets/mmolefe/neurips2026/pilot_5seeds` (cluster), the next thing to do is:
 
 1. run the validation commands in `B2` and `B3`
 2. if the pilot root is complete, jump straight to `Phase C`
@@ -977,8 +1016,8 @@ python scripts/build_gap_report_bundle.py \
 This is the concrete sequence to run next from your current state.
 
 ```bash
-export NEURIPS_ROOT="/home-mscluster/mmolefe/Playground/PhD/neurips2026"
-export PILOT_DIR="/datasets/mmolefe/neurips2026/pilot_5seeds"
+export NEURIPS_ROOT="/home/molef/PhD/neurips2026"
+export PILOT_DIR="$NEURIPS_ROOT/experiments/pilot_6x3x3"
 export SDXL_BUNDLE="$NEURIPS_ROOT/results/sdxl_pilot_bundle"
 export FIGURES_DIR="$NEURIPS_ROOT/paper/figures"
 cd "$NEURIPS_ROOT"

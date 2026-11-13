@@ -7,7 +7,7 @@ This document freezes the authoritative choices for the paper rewrite and makes 
 | Decision | Canonical choice | Why |
 | --- | --- | --- |
 | Main model family | SDXL | The qualitative pipeline, output probes, and oracle prototype already live on SDXL. |
-| Evidence tier | 5-seed pilot first | The repo has a pilot-ready SDXL story now; the paper must not speak as if the 24-seed final run already exists. |
+| Evidence tier | Local 6 groups × 3 pairs × 3 seeds = 54 records pilot first; cluster 5-seed × 10-pair × 6-group scope preserved at git tag `cluster-pilot-5seeds-baseline` | The repo has a pilot-ready SDXL story now; the local 6×3×3 tier is the current working evidence under `$NEURIPS_ROOT/experiments/pilot_6x3x3`, and the paper must not speak as if the broader 24-seed final run already exists. |
 | Canonical taxonomy source | `scripts/taxonomy_manifest.py` | This is the most explicit and machine-readable taxonomy definition in the repo. |
 | Paper mode | Theory-first, diagnosis-first | The strongest differentiator is the formal interaction-field framing, not a broad methods benchmark. |
 | Main-text correction methods | Excluded | Current correction code is prototype-local and not yet aggregated into paper-grade evidence. |
@@ -18,14 +18,26 @@ This document freezes the authoritative choices for the paper rewrite and makes 
 
 ### SDXL Pilot Scope
 
-[FIGURE_PIPELINE.md](/home-mscluster/mmolefe/Playground/PhD/neurips2026/FIGURE_PIPELINE.md) explicitly declares pilot mode:
+[FIGURE_PIPELINE.md](/home-mscluster/mmolefe/Playground/PhD/neurips2026/FIGURE_PIPELINE.md) declares two pilot tiers:
+
+Local pilot (current default):
+
+- 3 seeds (`42 1 2`)
+- 3 pairs per group (top 3 ranked from the manifest, representative pair guaranteed)
+- 6 groups
+- 54 pair-seed records total
+- Manifest: `manifests/sdxl_paper_roster_pilot_6x3x3.json`
+- Launcher: `scripts/run_pilot_local.sh`
+- Output root: `$NEURIPS_ROOT/experiments/pilot_6x3x3`
+
+Cluster pilot (preserved at git tag `cluster-pilot-5seeds-baseline`):
 
 - 5 seeds
 - 10 pairs per group
 - 6 groups
 - 300 pair-seed records total
 
-This is the current main-paper evidence tier. Any paper text that speaks in terms of 24 seeds must be treated as forward-looking or outdated until the final run actually exists.
+The local 6×3×3 tier is the current main-paper evidence tier. Any paper text that speaks in terms of 24 seeds, the broader 5-seed cluster pilot, or the 60-pair final-run target must be treated as forward-looking or outdated until that run actually exists.
 
 ### Canonical Six-Group Taxonomy
 
@@ -57,18 +69,20 @@ The repo does not yet support a fully aggregated, paper-grade correction-method 
 
 ## Explicit Conflict Reconciliation
 
-### Conflict 1: 5-Seed Pilot vs 24-Seed Paper Language
+### Conflict 1: Local 6×3×3 Pilot vs 5-Seed Cluster Pilot vs 24-Seed Paper Language
 
 Current state:
 
-- [FIGURE_PIPELINE.md](/home-mscluster/mmolefe/Playground/PhD/neurips2026/FIGURE_PIPELINE.md) is written for a 5-seed pilot.
+- [FIGURE_PIPELINE.md](/home-mscluster/mmolefe/Playground/PhD/neurips2026/FIGURE_PIPELINE.md) now declares the local 6 groups × 3 pairs × 3 seeds pilot as the current evidence tier.
+- The 5-seed × 10-pair cluster pilot is preserved at git tag `cluster-pilot-5seeds-baseline` and remains the cluster target.
 - [paper/neurips_2024.tex](/home-mscluster/mmolefe/Playground/PhD/neurips2026/paper/neurips_2024.tex) repeatedly describes a 24-seed study.
 
 Resolution:
 
-- Main-text paper language must describe the current pilot evidence truthfully.
-- Any 24-seed framing is demoted to “final-run extension” language until that run exists.
-- No section should imply that the full 24-seed evidence is already available.
+- Main-text paper language must describe the current local-pilot evidence truthfully (54 records).
+- Any 5-seed cluster framing is demoted to "cluster-tier extension" language until that run exists in the working evidence stack.
+- Any 24-seed framing is demoted to "final-run extension" language until that run exists.
+- No section should imply that 5-seed × 10-pair or 24-seed evidence is already available.
 
 ### Conflict 2: Historical G6 Roster Drift
 
